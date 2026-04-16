@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOG CAFE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gradient-to-br from-[#0a0a0a] via-[#111] to-[#1a1a1a] text-white font-['Plus_Jakarta_Sans'] overflow-x-hidden">
+
+    <!-- INTRO -->
+    <section id="intro" class="fixed inset-0 z-50">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb"
+             class="absolute w-full h-full object-cover">
+        <div class="absolute inset-0 bg-black/70"></div>
+
+        <div class="relative flex flex-col justify-center items-center h-full text-center px-6">
+            <h1 class="text-5xl md:text-6xl font-black mb-4">
+                BLOG <span class="text-amber-400">CAFE</span>
+            </h1>
+            <p class="text-gray-300 mb-8 text-sm max-w-md">
+                Tempat nongkrong modern dengan kopi premium & suasana nyaman.
+            </p>
+
+            <button onclick="enterCafe()"
+                class="bg-amber-400 text-black px-8 py-3 rounded-full font-bold hover:scale-105 transition">
+                ENTER CAFE
+            </button>
+        </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="opacity-0 transition duration-700 hidden">
+<div class="max-w-md mx-auto mt-10 bg-white/5 p-6 rounded-3xl text-center">
+
+    <h2 class="text-xl font-bold mb-4 text-amber-400">Order Counter ☕</h2>
+
+    <h1 id="nomor" class="text-5xl font-black mb-4">0</h1>
+
+    <p id="status" class="text-gray-400 mb-4">Belum ada pesanan</p>
+
+    <div class="w-full bg-white/10 h-2 rounded-full mb-4">
+        <div id="progress" class="h-2 bg-amber-400 rounded-full" style="width:0%"></div>
+    </div>
+
+    <img id="gif" class="mx-auto w-32 opacity-0 mb-4">
+
+    <div class="flex justify-center gap-4">
+        <button id="kurang" class="px-4 py-2 bg-red-500 rounded-full">-</button>
+        <button id="tambah" class="px-4 py-2 bg-amber-400 text-black rounded-full">+</button>
+    </div>
+
+    <!-- LINK AREA -->
+    <div id="linkArea" class="mt-4"></div>
+
+</div>
+
+        <nav class="flex flex-col md:flex-row justify-between items-center p-6 max-w-7xl mx-auto backdrop-blur-md bg-white/5 rounded-2xl mt-4 border border-white/10">
+
+            <h1 class="text-2xl font-extrabold mb-4 md:mb-0">
+                BLOG<span class="text-amber-400">CAFE</span>
+            </h1>
+
+            <div class="flex flex-wrap justify-center gap-3 text-sm font-semibold">
+
+                <button onclick="showMenu()"
+                    class="px-5 py-2 rounded-full bg-amber-400 text-black hover:bg-amber-300 transition hover:scale-105 active:scale-95">
+                    Menu
+                </button>
+
+                <a href="cv.html" onclick="smoothTransition(event)"
+   class="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 transition hover:scale-105 active:scale-95">
+   Owner
+</a>
+</a>
+
+                <a href="CONTACT.HTML"
+   class="px-5 py-2 rounded-full bg-white/10 hover:bg-white/20 transition hover:scale-105 active:scale-95">
+   Contact
+</a>
+
+                <button onclick="backHome()"
+                    class="px-5 py-2 rounded-full bg-red-500/80 hover:bg-red-500 transition hover:scale-105 active:scale-95">
+                    Home
+                </button>
+
+            </div>
+        </nav>
+
+        <!-- CONTENT -->
+        <div id="content">
+
+            <!-- MENU PAGE -->
+            <div id="menuPage">
+                <div class="text-center py-10">
+                    <h2 class="text-3xl font-bold mb-2">Our Menu</h2>
+                    <p class="text-gray-400 text-sm">Fresh & Premium Selection</p>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-6 pb-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <div class="bg-white/5 rounded-2xl overflow-hidden hover:scale-105 transition">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93"
+                             class="w-full h-60 object-cover">
+                        <div class="p-5">
+                            <h3 class="font-bold">Caramel Latte</h3>
+                            <p class="text-gray-400 text-sm">Creamy coffee</p>
+                            <p class="text-amber-400 font-bold">IDR 32.000</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 rounded-2xl overflow-hidden hover:scale-105 transition">
+                        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a"
+                             class="w-full h-60 object-cover">
+                        <div class="p-5">
+                            <h3 class="font-bold">Croissant</h3>
+                            <p class="text-gray-400 text-sm">Fresh baked</p>
+                            <p class="text-amber-400 font-bold">IDR 22.000</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 rounded-2xl overflow-hidden hover:scale-105 transition">
+                        <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7"
+                             class="w-full h-60 object-cover">
+                        <div class="p-5">
+                            <h3 class="font-bold">Matcha Latte</h3>
+                            <p class="text-gray-400 text-sm">Premium matcha</p>
+                            <p class="text-amber-400 font-bold">IDR 30.000</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- OWNER PAGE -->
+            <div id="ownerPage" class="hidden text-center py-20">
+                <h2 class="text-3xl font-bold mb-4">Owner</h2>
+                <p class="text-gray-400 max-w-md mx-auto">
+                    BLOG CAFE didirikan oleh seorang pecinta kopi yang ingin menciptakan tempat nyaman untuk semua orang.
+                </p>
+            </div>
+
+            <!-- CONTACT PAGE -->
+            <div id="contactPage" class="hidden text-center py-20">
+                <h2 class="text-3xl font-bold mb-4">Contact</h2>
+                <p class="text-gray-400">📍 Samarinda</p>
+                <p class="text-gray-400">📞 0812-xxxx-xxxx</p>
+                <p class="text-gray-400">📧 blogcafe@email.com</p>
+            </div>
+
+        </div>
+
+        <footer class="text-center text-xs text-gray-500 py-10 border-t border-white/10">
+            &copy; BLOG CAFE 2026
+        </footer>
+
+    </section>
+
+    <!-- SCRIPT -->
+    <script>
+        const intro = document.getElementById('intro');
+        const menu = document.getElementById('menu');
+
+        function enterCafe() {
+            intro.style.opacity = '0';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                menu.classList.remove('hidden');
+                menu.style.opacity = '1';
+            }, 500);
+        }
+
+        function backHome() {
+            intro.style.display = 'block';
+            intro.style.opacity = '1';
+            menu.style.opacity = '0';
+            setTimeout(() => {
+                menu.classList.add('hidden');
+            }, 500);
+        }
+
+        function showMenu() {
+            document.getElementById('menuPage').classList.remove('hidden');
+            document.getElementById('ownerPage').classList.add('hidden');
+            document.getElementById('contactPage').classList.add('hidden');
+        }
+
+        function showOwner() {
+            document.getElementById('menuPage').classList.add('hidden');
+            document.getElementById('ownerPage').classList.remove('hidden');
+            document.getElementById('contactPage').classList.add('hidden');
+        }
+
+        function showContact() {
+            document.getElementById('menuPage').classList.add('hidden');
+            document.getElementById('ownerPage').classList.add('hidden');
+            document.getElementById('contactPage').classList.remove('hidden');
+        }
+    </script>
+
+<script src="p.js"></script>
+<link rel="stylesheet" href="style.css">
+</body>
+</html>
